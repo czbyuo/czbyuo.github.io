@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章详情 - 崔智博的个人博客</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+        }
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+        .article-content h2 {
+            color: #667eea;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        .article-content ul, .article-content ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+        .article-content li {
+            margin-bottom: 0.5rem;
+        }
+        .article-content code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .article-content pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+        }
+        .article-content pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .post-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .post-meta span {
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">崔智博</div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="blog.html">博客</a></li>
+                <li><a href="index.html#about">关于我</a></li>
+                <li><a href="index.html#contact">联系</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="article-section">
+            <a href="blog.html" class="back-link">← 返回文章列表</a>
+            <article id="article-container">
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 崔智博. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const posts = {
+            1: {
+                title: "如何开始学习编程",
+                date: "2024-01-15",
+                category: "技术",
+                content: `
+                    <p>编程是一门有趣且实用的技能。无论你是想转行进入科技行业，还是只是想学习一项新技能，编程都是一个很好的选择。在这篇文章中，我将分享一些学习编程的建议和资源。</p>
+                    
+                    <h2>选择第一门编程语言</h2>
+                    <p>对于初学者来说，选择第一门编程语言可能会感到困惑。以下是一些适合初学者的语言：</p>
+                    <ul>
+                        <li><strong>Python</strong> - 语法简洁，适合数据科学和人工智能</li>
+                        <li><strong>JavaScript</strong> - Web 开发必备，学习资源丰富</li>
+                        <li><strong>Java</strong> - 企业级应用开发，就业机会多</li>
+                        <li><strong>C++</strong> - 系统编程，性能优化</li>
+                    </ul>
+                    
+                    <h2>学习资源推荐</h2>
+                    <p>网上有大量免费和付费的学习资源，以下是我推荐的一些：</p>
+                    <ul>
+                        <li>在线课程平台：Coursera、edX、Udemy</li>
+                        <li>编程练习：LeetCode、HackerRank、CodeWars</li>
+                        <li>文档和教程：MDN Web Docs、W3Schools</li>
+                        <li>视频教程：YouTube、Bilibili</li>
+                    </ul>
+                    
+                    <h2>实践项目的重要性</h2>
+                    <p>理论学习很重要，但实践项目能帮助你更好地理解和巩固知识。以下是一些适合初学者的项目想法：</p>
+                    <ul>
+                        <li>个人网站或博客</li>
+                        <li>待办事项应用</li>
+                        <li>天气查询应用</li>
+                        <li>简单的游戏</li>
+                    </ul>
+                    
+                    <h2>持续学习</h2>
+                    <p>编程是一个持续学习的过程。技术发展迅速，你需要不断学习新的工具和框架。加入编程社区，参与开源项目，这些都是很好的学习方式。</p>
+                    
+                    <p>记住，学习编程需要耐心和坚持。不要害怕犯错，每个错误都是学习的机会。祝你在编程的道路上越走越远！</p>
+                `
+            },
+            2: {
+                title: "我的技术栈分享",
+                date: "2024-01-10",
+                category: "分享",
+                content: `
+                    <p>在这篇文章中，我将分享我常用的开发工具和技术栈。这些工具和技术经过多年的实践，已经成为我日常开发中不可或缺的一部分。</p>
+                    
+                    <h2>编辑器和IDE</h2>
+                    <p>一个好的编辑器或IDE可以大大提高开发效率。我主要使用：</p>
+                    <ul>
+                        <li><strong>VS Code</strong> - 轻量级，插件丰富，适合前端开发</li>
+                        <li><strong>WebStorm</strong> - 强大的JavaScript IDE，适合大型项目</li>
+                        <li><strong>IntelliJ IDEA</strong> - 全能型IDE，适合Java和后端开发</li>
+                    </ul>
+                    
+                    <h2>前端框架</h2>
+                    <p>前端技术发展迅速，我主要使用以下框架：</p>
+                    <ul>
+                        <li><strong>React</strong> - 组件化开发，生态丰富</li>
+                        <li><strong>Vue.js</strong> - 易于上手，适合中小型项目</li>
+                        <li><strong>Next.js</strong> - React框架，支持SSR和静态生成</li>
+                    </ul>
+                    
+                    <h2>后端技术</h2>
+                    <p>后端开发我主要使用：</p>
+                    <ul>
+                        <li><strong>Node.js</strong> - JavaScript运行时，适合全栈开发</li>
+                        <li><strong>Python</strong> - Django/Flask框架，适合快速开发</li>
+                        <li><strong>Java</strong> - Spring Boot，企业级应用首选</li>
+                    </ul>
+                    
+                    <h2>数据库</h2>
+                    <p>根据项目需求选择合适的数据库：</p>
+                    <ul>
+                        <li><strong>MySQL</strong> - 关系型数据库，成熟稳定</li>
+                        <li><strong>MongoDB</strong> - NoSQL数据库，灵活易用</li>
+                        <li><strong>Redis</strong> - 缓存数据库，性能优秀</li>
+                    </ul>
+                    
+                    <h2>版本控制</h2>
+                    <p>Git是版本控制的标准工具，配合GitHub或GitLab使用，可以很好地管理代码和协作开发。</p>
+                    
+                    <p>选择合适的技术栈很重要，但更重要的是深入理解你所使用的技术。不要盲目追求新技术，选择最适合项目需求的工具才是明智的选择。</p>
+                `
+            },
+            3: {
+                title: "持续学习的重要性",
+                date: "2024-01-05",
+                category: "思考",
+                content: `
+                    <p>在快速发展的技术领域，持续学习是保持竞争力的关键。在这篇文章中，我将探讨为什么持续学习如此重要，以及如何建立有效的学习习惯。</p>
+                    
+                    <h2>为什么需要持续学习</h2>
+                    <p>技术发展日新月异，新的框架、工具和方法层出不穷。如果你停止学习，很快就会被时代淘汰。持续学习不仅能帮助你跟上技术发展的步伐，还能：</p>
+                    <ul>
+                        <li>提高解决问题的能力</li>
+                        <li>拓展职业发展空间</li>
+                        <li>保持思维的活跃和创新</li>
+                        <li>增强自信心和成就感</li>
+                    </ul>
+                    
+                    <h2>如何建立学习习惯</h2>
+                    <p>建立有效的学习习惯需要时间和坚持。以下是一些实用的建议：</p>
+                    <ul>
+                        <li><strong>设定明确的学习目标</strong> - 知道你想学什么，为什么学</li>
+                        <li><strong>制定学习计划</strong> - 合理安排学习时间，保持规律</li>
+                        <li><strong>选择合适的学习资源</strong> - 书籍、课程、视频、文档等</li>
+                        <li><strong>实践和项目</strong> - 理论结合实践，通过项目巩固知识</li>
+                        <li><strong>加入学习社区</strong> - 与他人交流，分享学习心得</li>
+                    </ul>
+                    
+                    <h2>学习策略</h2>
+                    <p>有效的学习策略可以事半功倍：</p>
+                    <ul>
+                        <li><strong>深度学习</strong> - 不要只停留在表面，要深入理解原理</li>
+                        <li><strong>主动学习</strong> - 提问、思考、实践，而不是被动接受</li>
+                        <li><strong>间隔重复</strong> - 定期复习，巩固记忆</li>
+                        <li><strong>教学相长</strong> - 通过教别人来加深理解</li>
+                    </ul>
+                    
+                    <h2>克服学习障碍</h2>
+                    <p>学习过程中难免会遇到困难和挫折。以下是一些应对方法：</p>
+                    <ul>
+                        <li>保持耐心，学习是一个循序渐进的过程</li>
+                        <li>不要害怕犯错，错误是学习的机会</li>
+                        <li>寻求帮助，不要独自面对困难</li>
+                        <li>保持积极的心态，相信自己的能力</li>
+                    </ul>
+                    
+                    <p>持续学习是一生的旅程，而不是一个终点。保持好奇心和学习的热情，你会发现世界变得更加精彩。让我们一起在学习的道路上不断前进！</p>
+                `
+            },
+            4: {
+                title: "Web 开发最佳实践",
+                date: "2023-12-28",
+                category: "技术",
+                content: `
+                    <p>在多年的 Web 开发经验中，我总结了一些最佳实践。这些实践涵盖了代码质量、性能优化、可维护性等多个方面，希望能对你的开发工作有所帮助。</p>
+                    
+                    <h2>代码质量</h2>
+                    <p>高质量的代码是项目成功的基础：</p>
+                    <ul>
+                        <li><strong>遵循代码规范</strong> - 使用 ESLint、Prettier 等工具保持代码风格一致</li>
+                        <li><strong>编写有意义的注释</strong> - 解释"为什么"而不是"是什么"</li>
+                        <li><strong>函数单一职责</strong> - 每个函数只做一件事，做好一件事</li>
+                        <li><strong>避免重复代码</strong> - 提取公共逻辑，提高复用性</li>
+                    </ul>
+                    
+                    <h2>性能优化</h2>
+                    <p>性能优化可以显著提升用户体验：</p>
+                    <ul>
+                        <li><strong>图片优化</strong> - 使用合适的格式和尺寸，懒加载</li>
+                        <li><strong>代码分割</strong> - 按需加载，减少初始加载时间</li>
+                        <li><strong>缓存策略</strong> - 合理使用浏览器缓存和CDN</li>
+                        <li><strong>减少HTTP请求</strong> - 合并资源文件</li>
+                    </ul>
+                    
+                    <h2>可维护性</h2>
+                    <p>可维护的代码让项目更容易扩展和维护：</p>
+                    <ul>
+                        <li><strong>模块化设计</strong> - 将功能拆分为独立的模块</li>
+                        <li><strong>清晰的目录结构</strong> - 让代码组织更有条理</li>
+                        <li><strong>编写测试</strong> - 单元测试、集成测试保证代码质量</li>
+                        <li><strong>文档完善</strong> - API文档、README、开发指南</li>
+                    </ul>
+                    
+                    <h2>安全性</h2>
+                    <p>Web 安全不容忽视：</p>
+                    <ul>
+                        <li><strong>输入验证</strong> - 防止XSS、SQL注入等攻击</li>
+                        <li><strong>HTTPS</strong> - 使用加密传输保护数据</li>
+                        <li><strong>权限控制</strong> - 实施适当的认证和授权机制</li>
+                        <li><strong>定期更新依赖</strong> - 修复已知的安全漏洞</li>
+                    </ul>
+                    
+                    <p>最佳实践不是一成不变的，随着技术的发展，新的实践会不断涌现。保持学习，不断改进，才能写出更好的代码。</p>
+                `
+            },
+            5: {
+                title: "工作与生活的平衡",
+                date: "2023-12-20",
+                category: "生活",
+                content: `
+                    <p>作为一名开发者，保持工作与生活的平衡非常重要。在这篇文章中，我将分享一些我在这个过程中的经验和心得。</p>
+                    
+                    <h2>为什么平衡很重要</h2>
+                    <p>工作与生活的平衡不仅关系到个人的身心健康，也影响到工作效率和创造力：</p>
+                    <ul>
+                        <li>避免职业倦怠，保持长期的工作热情</li>
+                        <li>提高工作效率和质量</li>
+                        <li>促进身心健康，减少压力和焦虑</li>
+                        <li>有时间陪伴家人和朋友，维护人际关系</li>
+                    </ul>
+                    
+                    <h2>我的实践经验</h2>
+                    <p>以下是我保持平衡的一些方法：</p>
+                    <ul>
+                        <li><strong>设定明确的工作时间</strong> - 尽量在规定时间内完成工作</li>
+                        <li><strong>学会说"不"</strong> - 不要接受超出能力范围的任务</li>
+                        <li><strong>定期休息</strong> - 工作间隙短暂休息，周末充分放松</li>
+                        <li><strong>培养兴趣爱好</strong> - 运动、阅读、音乐等，让生活更丰富</li>
+                        <li><strong>保持运动</strong> - 定期锻炼，增强体质</li>
+                    </ul>
+                    
+                    <h2>时间管理技巧</h2>
+                    <p>有效的时间管理可以帮助你更好地平衡工作和生活：</p>
+                    <ul>
+                        <li><strong>优先级排序</strong> - 重要的事情先做</li>
+                        <li><strong>番茄工作法</strong> - 专注工作25分钟，休息5分钟</li>
+                        <li><strong>避免多任务</strong> - 一次只做一件事</li>
+                        <li><strong>利用工具</strong> - 日历、待办事项应用等</li>
+                    </ul>
+                    
+                    <h2>心态调整</h2>
+                    <p>正确的心态也是保持平衡的关键：</p>
+                    <ul>
+                        <li>接受不完美，不要对自己要求过高</li>
+                        <li>学会放松，不要总是紧绷神经</li>
+                        <li>珍惜当下，享受生活中的美好时刻</li>
+                        <li>保持积极乐观的态度</li>
+                    </ul>
+                    
+                    <p>工作与生活的平衡不是一蹴而就的，需要不断的调整和努力。找到适合自己的平衡点，让工作和生活都能充实而美好。</p>
+                `
+            }
+        };
+
+        function getPostId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('id');
+        }
+
+        function renderPost(postId) {
+            const post = posts[postId];
+            const container = document.getElementById('article-container');
+            
+            if (post) {
+                document.title = `${post.title} - 崔智博的个人博客`;
+                container.innerHTML = `
+                    <div class="post-meta">
+                        <span class="post-date">${post.date}</span>
+                        <span class="post-category">${post.category}</span>
+                    </div>
+                    <h1>${post.title}</h1>
+                    <div class="article-content">
+                        ${post.content}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <h1>文章未找到</h1>
+                    <p>抱歉，您查找的文章不存在。</p>
+                    <a href="blog.html" class="read-more">返回文章列表</a>
+                `;
+            }
+        }
+
+        const postId = getPostId();
+        renderPost(postId || '1');
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客文章 - 崔智博的个人博客</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">崔智博</div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="blog.html" class="active">博客</a></li>
+                <li><a href="index.html#about">关于我</a></li>
+                <li><a href="index.html#contact">联系</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="blog-section">
+            <h1>所有文章</h1>
+            <div class="posts-list">
+                <article class="post-item">
+                    <div class="post-meta">
+                        <span class="post-date">2024-01-15</span>
+                        <span class="post-category">技术</span>
+                    </div>
+                    <h2>如何开始学习编程</h2>
+                    <p class="post-excerpt">编程是一门有趣且实用的技能。无论你是想转行进入科技行业，还是只是想学习一项新技能，编程都是一个很好的选择。本文将分享一些学习编程的建议和资源...</p>
+                    <a href="post.html?id=1" class="read-more">阅读全文</a>
+                </article>
+
+                <article class="post-item">
+                    <div class="post-meta">
+                        <span class="post-date">2024-01-10</span>
+                        <span class="post-category">分享</span>
+                    </div>
+                    <h2>我的技术栈分享</h2>
+                    <p class="post-excerpt">在这篇文章中，我将分享我常用的开发工具和技术栈。从编辑器到框架，从版本控制到部署工具，这些都是我日常开发中不可或缺的工具...</p>
+                    <a href="post.html?id=2" class="read-more">阅读全文</a>
+                </article>
+
+                <article class="post-item">
+                    <div class="post-meta">
+                        <span class="post-date">2024-01-05</span>
+                        <span class="post-category">思考</span>
+                    </div>
+                    <h2>持续学习的重要性</h2>
+                    <p class="post-excerpt">在快速发展的技术领域，持续学习是保持竞争力的关键。本文将探讨为什么持续学习如此重要，以及如何建立有效的学习习惯...</p>
+                    <a href="post.html?id=3" class="read-more">阅读全文</a>
+                </article>
+
+                <article class="post-item">
+                    <div class="post-meta">
+                        <span class="post-date">2023-12-28</span>
+                        <span class="post-category">技术</span>
+                    </div>
+                    <h2>Web 开发最佳实践</h2>
+                    <p class="post-excerpt">在多年的 Web 开发经验中，我总结了一些最佳实践。这些实践涵盖了代码质量、性能优化、可维护性等多个方面...</p>
+                    <a href="post.html?id=4" class="read-more">阅读全文</a>
+                </article>
+
+                <article class="post-item">
+                    <div class="post-meta">
+                        <span class="post-date">2023-12-20</span>
+                        <span class="post-category">生活</span>
+                    </div>
+                    <h2>工作与生活的平衡</h2>
+                    <p class="post-excerpt">作为一名开发者，保持工作与生活的平衡非常重要。在这篇文章中，我将分享一些我在这个过程中的经验和心得...</p>
+                    <a href="post.html?id=5" class="read-more">阅读全文</a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 崔智博. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const postsList = document.querySelector('.posts-list');
+        postsList.style.display = 'grid';
+        postsList.style.gap = '2rem';
+    </script>
+</body>
+</html>
